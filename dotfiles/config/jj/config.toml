@@ -14,6 +14,8 @@ if(description.first_line().len() > 63,
 )
 '''
 
+workspace_short = '''concat(name, ": ", if(root, root.relative()), "\n")'''
+
 [templates]
 log = '''
 if(root,
@@ -68,9 +70,19 @@ coalesce(
 )
 '''
 
+workspace_list = "workspace_short"
+
 [ui]
-default-command = "log"
+default-command = "logshort"
+paginate = "never"
 
 [user]
 name = "Kyle Hutchens"
 email = "kyle.hutchens@bedrockrobotics.com"
+
+[snapshot]
+auto-update-stale = true
+
+[aliases]
+logshort = ["log", "-r", "reachable(@, mutable())"]
+stack = ["util", "exec", "--", "jj-stack"]

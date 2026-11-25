@@ -46,7 +46,9 @@ if status is-interactive
     # Completions
     if type -q jj
         COMPLETE=fish jj | source
-        abbr --add jj 'jj --no-pager'
+    end
+    if type -q jj-stack
+        jj-stack completion fish --jj-alias stack | source
     end
 end
 
