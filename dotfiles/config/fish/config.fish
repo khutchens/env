@@ -30,7 +30,7 @@ if status is-interactive
     abbr --add fb  "bazel query ... | fzf -m"
     abbr --add ft  fzf_tmux_attach
     abbr --add fw  fzf_jj_workspace
-    abbr --add tm  tmux new-session -A -s (realpath --relative-base=$HOME .)
+    abbr --add tm  "tmux new-session -A -s (realpath --relative-base=$HOME .)"
 
     if test (uname) = 'Linux'
         abbr --add ip 'ip --color=auto -brief'
