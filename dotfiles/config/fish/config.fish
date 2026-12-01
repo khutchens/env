@@ -61,8 +61,6 @@ else
     set --global --export EDITOR vim
 end
 
-set --global JJ_WORKSPACE_REPOS ~/dirt/dirt-repo
-
 set local_config ~/.local/config.fish
 if test -e $local_config
     source $local_config
