@@ -29,7 +29,8 @@ if status is-interactive
     abbr --add fs  "screen (find /dev/serial -type l | fzf) 115200"
     abbr --add fb  "bazel query ... | fzf -m"
     abbr --add ft  fzf_tmux_attach
-    abbr --add fw  fzf_dirt_workspace ~/dirt/dirt-repo
+    abbr --add fw  fzf_jj_workspace
+    abbr --add tm  tmux new-session -A -s (realpath --relative-base=$HOME .)
 
     if test (uname) = 'Linux'
         abbr --add ip 'ip --color=auto -brief'
@@ -59,6 +60,8 @@ if type -q hx
 else
     set --global --export EDITOR vim
 end
+
+set --global JJ_WORKSPACE_REPOS ~/dirt/dirt-repo
 
 set local_config ~/.local/config.fish
 if test -e $local_config

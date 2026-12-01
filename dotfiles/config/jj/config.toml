@@ -84,5 +84,5 @@ email = "kyle.hutchens@bedrockrobotics.com"
 auto-update-stale = true
 
 [aliases]
-logshort = ["log", "-r", "reachable(@, mutable())"]
+logshort = ["log", "-r", "ancestors(reachable(@, mutable()), 2)"]
 stack = ["util", "exec", "--", "jj-stack"]
