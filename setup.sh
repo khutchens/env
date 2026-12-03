@@ -29,6 +29,7 @@ cd $(dirname $(realpath $0))/dotfiles
 link claude/CLAUDE.md
 link config/fish/config.fish
 link config/fish/functions
+link config/ghostty/config.ghostty
 link config/helix/config.toml
 link config/helix/languages.toml
 link config/helix/themes
