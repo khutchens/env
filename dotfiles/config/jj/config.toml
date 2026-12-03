@@ -16,7 +16,6 @@ if(description.first_line().len() > 63,
 
 workspace_short = '''concat(name, ": ", if(root, root.relative()), "\n")'''
 
-[templates]
 log = '''
 if(root,
   format_root_commit(self),
@@ -44,7 +43,7 @@ if(root,
         if(!mine, author.name()),
         working_copies,
       ),
-    ) ++ "\n",
+    ),
   )
 )
 '''
@@ -70,6 +69,9 @@ coalesce(
 )
 '''
 
+[templates]
+log = "log ++ '\n'"
+log_node = "log_node"
 workspace_list = "workspace_short"
 
 [ui]
@@ -85,4 +87,8 @@ auto-update-stale = true
 
 [aliases]
 logshort = ["log", "-r", "ancestors(reachable(@, mutable()), 2)"]
-stack = ["util", "exec", "--", "jj-stack"]
+pr = ["util", "exec", "--", "jj-gh", "pr"]
+
+[jj-gh]
+nerdfonts = false
+pr_log_template = "log ++ ' ' ++ pr_meta"

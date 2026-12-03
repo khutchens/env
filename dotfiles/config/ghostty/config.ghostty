@@ -1,0 +1,39 @@
+# Ported from a Terminal.app profile (terminal_theme.terminal)
+
+# Terminal.app used the versioned Cellar path. This symlink survives fish upgrades.
+command = /opt/homebrew/bin/fish
+
+macos-option-as-alt = true
+
+font-family = Menlo
+font-size = 12
+# Terminal.app had "Use bold fonts" off and "Use bright colors for bold text" on.
+font-style-bold = false
+bold-color = bright
+
+window-width = 140
+window-height = 60
+
+cursor-style-blink = false
+# Shell integration changes the cursor to a bar at the prompt. Terminal.app kept a block.
+shell-integration-features = no-cursor
+
+background = #000000
+foreground = #ffffff
+
+palette = 0=#000000
+palette = 1=#c50900
+palette = 2=#2c902f
+palette = 3=#ff9a00
+palette = 4=#2e69c1
+palette = 5=#ca3d8a
+palette = 6=#00a8bb
+palette = 7=#999999
+palette = 8=#686868
+palette = 9=#ff0000
+palette = 10=#39d636
+palette = 11=#ff9c00
+palette = 12=#3277ff
+palette = 13=#ff30af
+palette = 14=#14e4ff
+palette = 15=#ffffff
