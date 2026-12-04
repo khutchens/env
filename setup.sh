@@ -27,6 +27,7 @@ function link {
 cd $(dirname $(realpath $0))/dotfiles
 
 link claude/CLAUDE.md
+link config/borders/bordersrc
 link config/fish/config.fish
 link config/fish/functions
 link config/ghostty/config.ghostty

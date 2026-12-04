@@ -1,0 +1,19 @@
+#! /usr/bin/env bash
+set -eu
+
+# Config for JankyBorders window border drawer. JankyBorders is installed via a Homebrew tap:
+#
+# 		brew tap FelixKratz/formulae
+# 		brew install borders
+#
+# See https://github.com/FelixKratz/JankyBorders for details.
+
+options=(
+	# style=round
+	width=8.0
+	# hidpi=off
+	active_color=0xffff0000
+	inactive_color=0x00000000
+)
+
+borders "${options[@]}"
