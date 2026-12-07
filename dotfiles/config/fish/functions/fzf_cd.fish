@@ -1,5 +1,7 @@
 function fzf_cd
-    if set --local selection (bfs -type d | fzf)
+    set --local preview "eza --classify --group-directories-first --color=always {}"
+
+    if set --local selection (bfs -type d | fzf --preview $preview)
         cd $selection
     end
 end
