@@ -5,9 +5,9 @@ fish_add_path --global ~/.env/bin
 fish_add_path --global ~/.local/bin
 
 if status is-interactive
-    if test $SHLVL -eq 1
-        check_env_status
-    end
+    # if test $SHLVL -eq 1
+    #     check_env_status
+    # end
     
     # No greeting on login
     set --global fish_greeting
