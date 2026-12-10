@@ -75,7 +75,7 @@ log_node = "log_node"
 workspace_list = "workspace_short"
 
 [ui]
-default-command = "logshort"
+default-command = ["log", "-r", "ws"]
 paginate = "never"
 
 [user]
@@ -86,8 +86,13 @@ email = "kyle.hutchens@bedrockrobotics.com"
 auto-update-stale = true
 
 [aliases]
-logshort = ["log", "-r", "ancestors(reachable(@, mutable()), 2)"]
 pr = ["util", "exec", "--", "jj-gh", "pr"]
+
+[revset-aliases]
+ws = "ancestors(reachable(@, mutable()), 2)"
+ws_ctx = "ancestors(::@ ~ ::trunk(), 2)"
+ws_tree = "ancestors((roots(trunk()..@)-+ ~ ::trunk())::, 2)"
+
 
 [jj-gh]
 nerdfonts = false
