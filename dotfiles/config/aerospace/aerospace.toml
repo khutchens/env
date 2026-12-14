@@ -59,13 +59,15 @@ aux = 'secondary'
     esc = 'mode main'
     j = 'mode join'
 
-    forwardDelete = ['flatten-workspace-tree',               'mode main']
+    forwardDelete = ['flatten-workspace-tree',                                  'mode main']
 
-    t             = ['layout tiles horizontal vertical',     'mode main']
-    s             = ['layout accordion horizontal vertical', 'mode main']
+    t             = ['layout tiles horizontal vertical',                        'mode main']
+    s             = ['layout accordion horizontal vertical',                    'mode main']
 
-    space         = ['fullscreen',                           'mode main']
-    tab           = ['layout floating tiling',               'mode main']
+    space         = ['fullscreen',                                              'mode main']
+    tab           = ['layout floating tiling',                                  'mode main']
+
+    w             = ['exec-and-forget ~/.config/aerospace/mv-new-ws-prompt.sh', 'mode main']
 
 [mode.join.binding]
     esc = 'mode main'

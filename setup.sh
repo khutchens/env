@@ -29,6 +29,7 @@ cd $(dirname $(realpath $0))/dotfiles
 link claude/CLAUDE.md
 link config/aerospace/aerospace.toml
 link config/aerospace/borders.sh
+link config/aerospace/mv-new-ws-prompt.sh
 link config/borders/bordersrc
 link config/fish/config.fish
 link config/fish/functions
