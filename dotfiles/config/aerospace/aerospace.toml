@@ -47,6 +47,9 @@ aux = 'secondary'
     cmd-pageUp   = 'workspace prev'
     cmd-pageDown = 'workspace next'
 
+    cmd-home = 'focus-monitor prev'
+    cmd-end  = 'focus-monitor next'
+
     cmd-shift-up    = 'move up'
     cmd-shift-down  = 'move down'
     cmd-shift-left  = 'move left'
@@ -54,6 +57,9 @@ aux = 'secondary'
 
     cmd-shift-pageUp   = ['move-node-to-workspace prev', 'workspace prev']
     cmd-shift-pageDown = ['move-node-to-workspace next', 'workspace next']
+
+    cmd-shift-home = ['move-node-to-monitor prev', 'focus-monitor prev']
+    cmd-shift-end  = ['move-node-to-monitor next', 'focus-monitor next']
 
 [mode.leader.binding]
     esc = 'mode main'
