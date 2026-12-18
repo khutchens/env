@@ -6,7 +6,8 @@ auto-reload-config = true
 enable-normalization-flatten-containers = true
 enable-normalization-opposite-orientation-for-nested-containers = true
 
-persistent-workspaces = ["dev", "comms", "misc", "aux"]
+# persistent-workspaces = ["dev", "comms", "misc", "aux"]
+persistent-workspaces = ["comms", "aux"]
 
 focus-follows-mouse.enabled = false
 
@@ -30,55 +31,57 @@ on-window-detected = [
   { if.app-id = 'com.apple.Safari',          run = 'move-node-to-workspace comms' },
   { if.app-id = 'com.tinyspeck.slackmacgap', run = 'move-node-to-workspace comms' },
 
-  { if.app-id = 'com.mitchellh.ghostty',     run = 'move-node-to-workspace dev' },
+  # { if.app-id = 'com.mitchellh.ghostty',     run = 'move-node-to-workspace dev' },
 ]
 
 [workspace-to-monitor-force-assignment]
 aux = 'secondary'
 
 [mode.main.binding]
-    ctrl-space = 'mode leader'
+ctrl-space = 'mode leader'
+f20 = 'mode leader'
 
-    cmd-up    = 'focus up'
-    cmd-down  = 'focus down'
-    cmd-left  = 'focus left'
-    cmd-right = 'focus right'
+cmd-up    = 'focus up'
+cmd-down  = 'focus down'
+cmd-left  = 'focus left'
+cmd-right = 'focus right'
 
-    cmd-pageUp   = 'workspace prev'
-    cmd-pageDown = 'workspace next'
+cmd-pageUp   = 'workspace prev'
+cmd-pageDown = 'workspace next'
 
-    cmd-home = 'focus-monitor prev'
-    cmd-end  = 'focus-monitor next'
+cmd-home = 'focus-monitor prev'
+cmd-end  = 'focus-monitor next'
 
-    cmd-shift-up    = 'move up'
-    cmd-shift-down  = 'move down'
-    cmd-shift-left  = 'move left'
-    cmd-shift-right = 'move right'
+cmd-shift-up    = 'move up'
+cmd-shift-down  = 'move down'
+cmd-shift-left  = 'move left'
+cmd-shift-right = 'move right'
 
-    cmd-shift-pageUp   = ['move-node-to-workspace prev', 'workspace prev']
-    cmd-shift-pageDown = ['move-node-to-workspace next', 'workspace next']
+cmd-shift-pageUp   = ['move-node-to-workspace prev', 'workspace prev']
+cmd-shift-pageDown = ['move-node-to-workspace next', 'workspace next']
 
-    cmd-shift-home = ['move-node-to-monitor prev', 'focus-monitor prev']
-    cmd-shift-end  = ['move-node-to-monitor next', 'focus-monitor next']
+cmd-shift-home = ['move-node-to-monitor prev', 'focus-monitor prev']
+cmd-shift-end  = ['move-node-to-monitor next', 'focus-monitor next']
 
 [mode.leader.binding]
-    esc = 'mode main'
-    j = 'mode join'
+esc = 'mode main'
+j = 'mode join'
 
-    forwardDelete = ['flatten-workspace-tree',                                  'mode main']
+forwardDelete = ['mode main', 'flatten-workspace-tree']
 
-    t             = ['layout tiles horizontal vertical',                        'mode main']
-    s             = ['layout accordion horizontal vertical',                    'mode main']
+t             = ['mode main', 'layout tiles horizontal vertical']
+s             = ['mode main', 'layout accordion horizontal vertical']
 
-    space         = ['fullscreen',                                              'mode main']
-    tab           = ['layout floating tiling',                                  'mode main']
+space         = ['mode main', 'fullscreen']
+tab           = ['mode main', 'layout floating tiling']
 
-    w             = ['exec-and-forget ~/.config/aerospace/mv-new-ws-prompt.sh', 'mode main']
+w             = ['mode main', 'exec-and-forget ws=$(aerospace list-workspaces --all | choose -m) && aerospace workspace "$ws"']
+shift-w       = ['mode main', 'exec-and-forget ws=$(aerospace list-workspaces --all | choose -m) && aerospace move-node-to-workspace --focus-follows-window "$ws"']
 
 [mode.join.binding]
-    esc = 'mode main'
+esc = 'mode main'
 
-    left  = ['join-with left',  'mode main']
-    down  = ['join-with down',  'mode main']
-    up    = ['join-with up',    'mode main']
-    right = ['join-with right', 'mode main']
+left  = ['mode main', 'join-with left']
+down  = ['mode main', 'join-with down']
+up    = ['mode main', 'join-with up']
+right = ['mode main', 'join-with right']
