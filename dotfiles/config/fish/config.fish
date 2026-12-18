@@ -5,24 +5,17 @@ fish_add_path --global ~/.env/bin
 fish_add_path --global ~/.local/bin
 
 if status is-interactive
-    # if test $SHLVL -eq 1
-    #     check_env_status
-    # end
-    
     # No greeting on login
     set --global fish_greeting
 
     # Aliases
-    if type -q eza
-        alias ls='eza --classify --group-directories-first --smart-group --header'
-    end
     abbr --add ll   'ls -l'
     abbr --add la   'ls -a'
     abbr --add lt   'ls -TL2'
     abbr --add ltt  'ls -T'
 
-    abbr --add fdu fzf_cd_up
-    abbr --add fd  fzf_cd
+    abbr --add fcu fzf_cd_up
+    abbr --add fcd fzf_cd
     abbr --add fe  fzf_edit
     abbr --add fh  fzf_history
     abbr --add fk  fzf_kill
@@ -38,7 +31,7 @@ if status is-interactive
     else if test (uname) = 'Darwin'
         abbr --add ip 'ip --color=auto -brief'
     end
-    
+
     # Colors
     set --global fish_color_user    magenta
     set --global fish_color_host    yellow
@@ -49,10 +42,35 @@ if status is-interactive
     if type -q jj
         COMPLETE=fish jj | source
     end
-    if type -q jj-stack
-        jj-stack completion fish --jj-alias stack | source
-    end
 end
+
+if type -q batcat
+    alias bat=batcat
+end
+if type -q bat
+    set --local bat_opts \
+        --color=always \
+        --style=numbers \
+        --line-range=:100
+
+    set --global FZF_EDIT_PREVIEW_CMD "bat --color=always --style=numbers --line-range=:100 {}"
+end
+
+if type -q fdfind
+    alias fd=fdfind
+end
+
+if type -q eza
+    set --local eza_opts \
+        --classify \
+        --group-directories-first \
+        --smart-group \
+        --header
+
+    alias ls="eza $eza_opts"
+    set --global FZF_CD_PREVIEW_CMD "eza $eza_opts --color=always {}"
+end
+
 
 # Configs
 if type -q hx
