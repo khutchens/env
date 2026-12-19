@@ -80,7 +80,7 @@ paginate = "never"
 
 [user]
 name = "Kyle Hutchens"
-email = "kyle.hutchens@bedrockrobotics.com"
+email = "k.d.hutchens@gmail.com"
 
 [snapshot]
 auto-update-stale = true
