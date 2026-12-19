@@ -4,6 +4,13 @@ fish_add_path --global ~/.cargo/bin
 fish_add_path --global ~/.env/bin
 fish_add_path --global ~/.local/bin
 
+function check_command -a command
+    if not type -q $command
+        echo "`$command` not installed."
+        return 1
+    end
+end
+
 if status is-interactive
     # No greeting on login
     set --global fish_greeting
@@ -40,7 +47,7 @@ if status is-interactive
     set --global fish_color_command white --bold
 
     # Completions
-    if type -q jj
+    if check_command jj
         COMPLETE=fish jj | source
     end
 end
@@ -48,7 +55,7 @@ end
 if type -q batcat
     alias bat=batcat
 end
-if type -q bat
+if check_command bat
     set --local bat_opts \
         --color=always \
         --style=numbers \
@@ -60,8 +67,9 @@ end
 if type -q fdfind
     alias fd=fdfind
 end
+check_command fd
 
-if type -q eza
+if check_command eza
     set --local eza_opts \
         --classify \
         --group-directories-first \
@@ -72,9 +80,8 @@ if type -q eza
     set --global FZF_CD_PREVIEW_CMD "eza $eza_opts --color=always {}"
 end
 
-
 # Configs
-if type -q hx
+if check_command hx
     set --global --export EDITOR hx
     set --global --export HELIX_RUNTIME ~/.local/share/helix/runtime
 else
