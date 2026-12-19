@@ -4,6 +4,12 @@ fish_add_path --global ~/.cargo/bin
 fish_add_path --global ~/.env/bin
 fish_add_path --global ~/.local/bin
 
+function alias_if -a name target
+    if type -q $target
+        alias $name=$target
+    end
+end
+
 function check_command -a command
     if not type -q $command
         echo (set_color yellow)"Command not installed: "(set_color cyan)"$command"(set_color normal)
@@ -55,9 +61,7 @@ if check_command jj
     COMPLETE=fish jj | source
 end
 
-if type -q batcat
-    alias bat=batcat
-end
+alias_if bat batcat
 if check_command bat
     set --local bat_opts \
         --color=always \
@@ -67,9 +71,7 @@ if check_command bat
     set --global FZF_EDIT_PREVIEW_CMD "bat --color=always --style=numbers --line-range=:100 {}"
 end
 
-if type -q fdfind
-    alias fd=fdfind
-end
+alias_if fd fdfind
 check_command fd
 
 if check_command eza
