@@ -6,8 +6,7 @@ auto-reload-config = true
 enable-normalization-flatten-containers = true
 enable-normalization-opposite-orientation-for-nested-containers = true
 
-# persistent-workspaces = ["dev", "comms", "misc", "aux"]
-persistent-workspaces = ["comms", "aux"]
+persistent-workspaces = ["main", "aux"]
 
 focus-follows-mouse.enabled = false
 
@@ -25,13 +24,11 @@ on-mode-changed = ['exec-and-forget ~/.config/aerospace/borders.sh']
 
 # Assign app windows to default workspaces. Query current app names with `aerospace list-apps`.
 on-window-detected = [
-  { if.app-id = 'com.apple.iCal',            run = 'move-node-to-workspace comms' },
-  { if.app-id = 'com.apple.mail',            run = 'move-node-to-workspace comms' },
-  { if.app-id = 'com.apple.MobileSMS',       run = 'move-node-to-workspace comms' },
-  { if.app-id = 'com.apple.Safari',          run = 'move-node-to-workspace comms' },
-  { if.app-id = 'com.tinyspeck.slackmacgap', run = 'move-node-to-workspace comms' },
-
-  # { if.app-id = 'com.mitchellh.ghostty',     run = 'move-node-to-workspace dev' },
+  { if.app-id = 'com.apple.iCal',            run = 'move-node-to-workspace main' },
+  { if.app-id = 'com.apple.mail',            run = 'move-node-to-workspace main' },
+  { if.app-id = 'com.apple.MobileSMS',       run = 'move-node-to-workspace main' },
+  { if.app-id = 'com.apple.Safari',          run = 'move-node-to-workspace main' },
+  { if.app-id = 'com.tinyspeck.slackmacgap', run = 'move-node-to-workspace main' },
 ]
 
 [workspace-to-monitor-force-assignment]
