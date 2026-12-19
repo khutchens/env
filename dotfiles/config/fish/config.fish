@@ -38,13 +38,9 @@ if status is-interactive
     abbr --add ft  fzf_tmux_attach
     abbr --add fw  fzf_jj_workspace
     abbr --add fjd fzf_jj_diff
-    abbr --add tm  "tmux new-session -A -s (realpath --relative-base=$HOME .)"
 
-    if test (uname) = 'Linux'
-        abbr --add ip 'ip --color=auto -brief'
-    else if test (uname) = 'Darwin'
-        abbr --add ip 'ip --color=auto -brief'
-    end
+    abbr --add tm  "tmux new-session -A -s (realpath --relative-base=$HOME .)"
+    abbr --add ip 'ip --color=auto -brief'
 
     # Colors
     set --global fish_color_user    magenta
