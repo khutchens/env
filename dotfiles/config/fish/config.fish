@@ -6,7 +6,7 @@ fish_add_path --global ~/.local/bin
 
 function check_command -a command
     if not type -q $command
-        echo "`$command` not installed."
+        echo (set_color yellow)"`"(set_color cyan)"$command"(set_color yellow)"` not installed."(set_color normal)
         return 1
     end
 end
