@@ -45,11 +45,14 @@ if status is-interactive
     set --global fish_color_host    yellow
     set --global fish_color_cwd     magenta
     set --global fish_color_command white --bold
+end
 
-    # Completions
-    if check_command jj
-        COMPLETE=fish jj | source
-    end
+if check_command fzf
+    fzf --fish | source
+end
+
+if check_command jj
+    COMPLETE=fish jj | source
 end
 
 if type -q batcat
