@@ -4,6 +4,6 @@ function fzf_cd
     end
 
     if set --local selection (fd --follow --type=d | fzf --preview $FZF_CD_PREVIEW_CMD)
-        cd $selection
+        echo cd $selection
     end
 end

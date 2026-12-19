@@ -4,6 +4,6 @@ function fzf_cd_up
     end
 
     if set --local selection (ls_parents | fzf --preview $FZF_CD_PREVIEW_CMD)
-        cd $selection
+        echo cd $selection
     end
 end

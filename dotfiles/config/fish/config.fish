@@ -14,9 +14,10 @@ if status is-interactive
     abbr --add lt   'ls -TL2'
     abbr --add ltt  'ls -T'
 
-    abbr --add fcu fzf_cd_up
-    abbr --add fcd fzf_cd
-    abbr --add fe  fzf_edit
+    abbr --add fcu --function fzf_cd_up
+    abbr --add fcd --function fzf_cd
+    abbr --add fe  --function fzf_edit
+
     abbr --add fh  fzf_history
     abbr --add fk  fzf_kill
     abbr --add fs  "screen (find /dev/serial -type l | fzf) 115200"

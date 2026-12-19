@@ -4,6 +4,6 @@ function fzf_edit
     end
 
     if set --local selection (fd --follow --type=f --color=always | fzf --ansi --preview $FZF_EDIT_PREVIEW_CMD -m)
-        $EDITOR $selection
+        echo $EDITOR $selection
     end
 end
